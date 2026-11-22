@@ -27,7 +27,7 @@ const values = [
 
 const team = [
   { role: 'CEO Founder', name: 'Amós Fernandes' },
-  { role: 'CEO Presidente', name: 'Dr. Paulo' },
+  { role: 'CEO CO-Founder', name: 'Matheus Florindo' },
   { role: 'CTO', name: 'Dã Garcia & Michel Oliveira' },
 ];
 
