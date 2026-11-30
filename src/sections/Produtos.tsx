@@ -10,7 +10,7 @@ const products = [
     title: 'Fundo Exodus',
     subtitle: 'Fundo quant com gestão sistemática',
     description: 'Fundo quant operado por pipeline proprietário (Exodus Fabric): orquestração de risco em tempo real, modelos de machine learning (Kronos) e execução via IBKR. Painel de gestão com NAV, posições e métricas de risco ao vivo. Conta paper/educacional, com disclaimers — sem oferta de valores mobiliários.',
-    image: '/infraestrutura.jpg', // TODO: trocar por screenshot real do painel
+    image: '/panel-exodus.png',
     features: [
       'NAV e posições ao vivo no painel de gestão',
       'Risco sistematizado: alavancagem e cushion monitorados',
@@ -19,6 +19,7 @@ const products = [
     ],
     cta: 'Acessar o Painel',
     link: 'https://moises.verticalagent.com.br',
+    video: 'U6EyGzJo1YQ', // Operational Demo
     badge: 'Ao Vivo',
     color: 'indigo',
   },
@@ -37,6 +38,7 @@ const products = [
     ],
     cta: 'Baixar APK (Android)',
     link: '/downloads/brdc-bank-latest.apk',
+    video: '22tBiG9ouo0', // BRDc Explorer
     badge: 'APK Disponível',
     color: 'blue',
   },
@@ -55,6 +57,7 @@ const products = [
     ],
     cta: 'Conhecer a Plataforma',
     link: 'https://tokenize.verticalagent.com.br',
+    video: '6v1fqFgr_bA', // BRDc Token
     badge: 'Em Produção',
     color: 'emerald',
   },
@@ -234,6 +237,22 @@ export function Produtos() {
                       <span className="text-xs text-slate-500">Acesso com credenciais</span>
                     )}
                   </div>
+
+                  {product.video && (
+                    <div className="mt-8">
+                      <p className="text-sm font-semibold text-slate-700 mb-3">🎬 Demo em vídeo</p>
+                      <div className="relative w-full overflow-hidden rounded-xl shadow-md" style={{ paddingBottom: '56.25%' }}>
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${product.video}`}
+                          title={`Demo ${product.title}`}
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          className="absolute inset-0 w-full h-full border-0"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </Card>

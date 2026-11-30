@@ -139,6 +139,33 @@ export function Sobre() {
           </div>
         </div>
 
+        {/* Featured Video + Partnership */}
+        <div className="reveal opacity-0 translate-y-6 transition-all duration-700 delay-700 mt-20 grid lg:grid-cols-5 gap-8 items-stretch">
+          <div className="lg:col-span-3">
+            <h3 className="text-2xl font-bold text-slate-900 mb-6">🎬 Eco System VerticalAgent</h3>
+            <div className="relative w-full overflow-hidden rounded-2xl shadow-xl" style={{ paddingBottom: '56.25%' }}>
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/SrZzaKFh56I"
+                title="Eco System VerticalAgent"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full border-0"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-2 flex flex-col justify-center">
+            <img
+              src="/partnership-solana-v3.png"
+              alt="VerticalAgent × V3 Partners × Solana — Building the future of AI-powered real estate infrastructure"
+              className="w-full rounded-2xl shadow-xl"
+            />
+            <p className="text-sm text-slate-500 text-center mt-3">
+              VerticalAgent × V3 Partners × Solana
+            </p>
+          </div>
+        </div>
+
         {/* Team Section */}
         <div className="reveal opacity-0 translate-y-6 transition-all duration-700 delay-700 mt-20">
           <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-8 lg:p-12">
