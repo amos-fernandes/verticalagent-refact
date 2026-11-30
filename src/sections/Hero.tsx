@@ -57,7 +57,7 @@ export function Hero() {
             </h1>
 
             <p className="reveal opacity-0 translate-y-6 transition-all duration-700 delay-200 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl">
-              Funcionários virtuais e agentes de IA para transformar negócios e finanças — com desempenho, precisão e elegância.
+              Do fundo quant Exodus ao banco digital BRDc Bank — produtos reais em produção, com IA, Solana e disciplina de engenharia.
             </p>
 
             <div className="reveal opacity-0 translate-y-6 transition-all duration-700 delay-300 flex flex-col sm:flex-row gap-4">

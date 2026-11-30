@@ -1,26 +1,62 @@
 import { useEffect, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Brain, FileText, CreditCard, TrendingUp, ExternalLink } from 'lucide-react';
+import { ArrowRight, Brain, FileText, CreditCard, TrendingUp, ExternalLink, Download } from 'lucide-react';
 
 const products = [
   {
-    id: 'agentes-verticais',
-    icon: Brain,
-    title: 'Agentes Verticais',
-    subtitle: 'Funcionários Virtuais de IA',
-    description: 'Agentes de IA especializados por setor, treinados para executar tarefas complexas com precisão humana. Nossos agentes verticais são capazes de processar documentos, responder consultas, realizar análises e integrar-se aos seus sistemas existentes.',
-    image: '/agentes-verticais.jpg',
+    id: 'fundo-exodus',
+    icon: TrendingUp,
+    title: 'Fundo Exodus',
+    subtitle: 'Fundo quant com gestão sistemática',
+    description: 'Fundo quant operado por pipeline proprietário (Exodus Fabric): orquestração de risco em tempo real, modelos de machine learning (Kronos) e execução via IBKR. Painel de gestão com NAV, posições e métricas de risco ao vivo. Conta paper/educacional, com disclaimers — sem oferta de valores mobiliários.',
+    image: '/infraestrutura.jpg', // TODO: trocar por screenshot real do painel
     features: [
-      'Atendimento ao cliente 24/7',
-      'Processamento de documentos',
-      'Análise de dados em tempo real',
-      'Integração com CRM e ERP',
+      'NAV e posições ao vivo no painel de gestão',
+      'Risco sistematizado: alavancagem e cushion monitorados',
+      'Modelos de ML validados com gates estatísticos',
+      'Execução automatizada via IBKR',
     ],
-    cta: 'Conhecer Agentes',
-    link: '#contato',
-    badge: 'Novo',
+    cta: 'Acessar o Painel',
+    link: 'https://moises.verticalagent.com.br',
+    badge: 'Ao Vivo',
+    color: 'indigo',
+  },
+  {
+    id: 'brdc-bank',
+    icon: CreditCard,
+    title: 'BRDc Bank',
+    subtitle: 'Banking digital com Solana (BedRock Off Shore Bank)',
+    description: 'Aplicativo mobile de banking digital: wallet Solana, PIX, cartão de crédito, cripto e acesso ao Fundo Exodus — tudo em um só lugar. Backend em produção com modo demo (PIX/banking simulados) e API segura com pinning de certificado.',
+    image: '/credmais-app.jpg', // TODO: trocar por screenshot real do app
+    features: [
+      'Wallet Solana integrada',
+      'PIX e cartão de crédito',
+      'Acesso ao Fundo Exodus no app',
+      'Android — em breve na Play Store',
+    ],
+    cta: 'Baixar APK (Android)',
+    link: '/downloads/brdc-bank-latest.apk',
+    badge: 'APK Disponível',
     color: 'blue',
+  },
+  {
+    id: 'tokenize',
+    icon: Brain,
+    title: 'Tokenize',
+    subtitle: 'Tokenização de ativos reais em Solana',
+    description: 'Plataforma de tokenização de ativos do mundo real (RWA) sobre a rede Solana, com emissão, registro e gestão de tokens lastreados. Infraestrutura própria em produção na VerticalAgent.',
+    image: '/agentes-verticais.jpg', // TODO: trocar por screenshot real da plataforma
+    features: [
+      'Emissão e gestão de tokens RWA',
+      'Rede Solana — baixo custo e alta velocidade',
+      'Painel administrativo próprio',
+      'Integração com carteiras',
+    ],
+    cta: 'Conhecer a Plataforma',
+    link: 'https://tokenize.verticalagent.com.br',
+    badge: 'Em Produção',
+    color: 'emerald',
   },
   {
     id: 'lindilaudo',
@@ -38,40 +74,7 @@ const products = [
     cta: 'Solicitar Demo',
     link: '#contato',
     badge: 'Healthcare',
-    color: 'emerald',
-  },
-  {
-    id: 'lstm',
-    icon: TrendingUp,
-    title: 'Modelos LSTM Supervisionados',
-    subtitle: 'Previsão Financeira Avançada',
-    description: 'Redes neurais recorrentes de longo prazo para previsão de preços e análise de séries temporais. Engenharia de atributos avançada e balanceamento de classes para máxima precisão preditiva.',
-    image: '/lstm-models.jpg',
-    features: [
-      'Previsão de preços em tempo real',
-      'Análise técnica automatizada',
-      'Detecção de anomalias',
-      'Backtesting robusto',
-    ],
-    cta: 'Saiba Mais',
-    link: '#contato',
-    badge: 'Fintech',
-    color: 'indigo',
-  },
-];
-
-const apps = [
-  {
-    icon: CreditCard,
-    title: 'Créd+',
-    description: 'Cartão de crédito autossustentável com gestão inteligente de limites e benefícios personalizados.',
-    image: '/credmais-app.jpg',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Pé de Dinheiro',
-    description: 'Gestão de finanças e investimentos pessoais com recomendações baseadas em IA.',
-    image: '/pededinheiro-app.jpg',
+    color: 'blue',
   },
 ];
 
@@ -114,7 +117,7 @@ export function Produtos() {
             Tecnologias de ponta para seu negócio
           </h2>
           <p className="reveal opacity-0 translate-y-6 transition-all duration-700 delay-200 text-lg text-slate-600">
-            Conjunto completo de tecnologias e modelos para operar com precisão e escala.
+            Do fundo quant ao banco digital — produtos em produção operando com precisão e escala.
           </p>
         </div>
 
@@ -201,7 +204,7 @@ export function Produtos() {
                     ))}
                   </ul>
 
-                  <div>
+                  <div className="flex flex-wrap items-center gap-4">
                     <Button
                       className={`group ${
                         product.color === 'emerald'
@@ -210,56 +213,31 @@ export function Produtos() {
                           ? 'bg-indigo-600 hover:bg-indigo-700'
                           : 'bg-blue-600 hover:bg-blue-700'
                       } text-white`}
-                      onClick={() => document.querySelector(product.link)?.scrollIntoView({ behavior: 'smooth' })}
+                      onClick={() => {
+                        if (product.link.startsWith('http') || product.link.endsWith('.apk')) {
+                          window.open(product.link, '_blank', 'noopener,noreferrer');
+                        } else {
+                          document.querySelector(product.link)?.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
                     >
+                      {product.id === 'brdc-bank' && <Download className="mr-2 w-4 h-4" />}
                       {product.cta}
-                      <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      {product.link.startsWith('http')
+                        ? <ExternalLink className="ml-2 w-4 h-4" />
+                        : <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />}
                     </Button>
+                    {product.id === 'brdc-bank' && (
+                      <span className="text-sm text-slate-500">Em breve na Play Store</span>
+                    )}
+                    {product.id === 'fundo-exodus' && (
+                      <span className="text-xs text-slate-500">Acesso com credenciais</span>
+                    )}
                   </div>
                 </div>
               </div>
             </Card>
           ))}
-        </div>
-
-        {/* Apps Section */}
-        <div className="reveal opacity-0 translate-y-6 transition-all duration-700 delay-600">
-          <h3 className="text-2xl font-bold text-slate-900 mb-8 text-center">Aplicativos Disponíveis</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            {apps.map((app) => (
-              <Card
-                key={app.title}
-                className="group overflow-hidden border-0 shadow-lg shadow-slate-200/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={app.image}
-                    alt={app.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="flex items-center gap-2 text-white">
-                      <app.icon className="w-5 h-5" />
-                      <span className="font-semibold">{app.title}</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-slate-600 text-sm mb-4">{app.description}</p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full group/btn"
-                    onClick={() => window.open('https://wa.me/5562981647087?text=Olá! Quero saber mais sobre o app ' + app.title, '_blank')}
-                  >
-                    Saiba mais
-                    <ExternalLink className="ml-2 w-3 h-3 group-hover/btn:translate-x-0.5 transition-transform" />
-                  </Button>
-                </div>
-              </Card>
-            ))}
-          </div>
         </div>
       </div>
 

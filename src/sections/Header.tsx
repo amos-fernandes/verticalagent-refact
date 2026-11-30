@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Brain } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -51,7 +51,7 @@ export function Header() {
   >
     <div className="w-10 h-10 rounded-xl overflow-hidden bg-black flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:shadow-blue-500/50 transition-shadow duration-300">
       <img 
-        src="/assets/logo-va.jpeg" 
+        src="/logo-va.jpeg" 
         alt="VerticalAgent" 
         className="w-full h-full object-cover" 
       />
