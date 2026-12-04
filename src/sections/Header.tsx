@@ -6,6 +6,7 @@ const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Soluções', href: '#solucoes' },
   { label: 'Produtos', href: '#produtos' },
+  { label: '💎 Fundo EXODUS', href: '/exodus/' },
   { label: 'Sobre', href: '#sobre' },
   { label: 'Contato', href: '#contato' },
 ];
@@ -70,8 +71,11 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(link.href);
+                  if (link.href.startsWith('#')) {
+                    e.preventDefault();
+                    scrollToSection(link.href);
+                  }
+                  // hrefs absolutos (ex.: /exodus/) navegam normalmente
                 }}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:bg-blue-50 hover:text-blue-600 ${
                   isScrolled ? 'text-slate-600' : 'text-slate-600'
@@ -127,8 +131,10 @@ export function Header() {
               key={link.href}
               href={link.href}
               onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(link.href);
+                if (link.href.startsWith('#')) {
+                  e.preventDefault();
+                  scrollToSection(link.href);
+                }
               }}
               className="px-4 py-3 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 font-medium transition-colors"
             >

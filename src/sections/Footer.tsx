@@ -8,6 +8,7 @@ const footerLinks = {
     { label: 'Consultoria', href: '#contato' },
   ],
   produtos: [
+    { label: '💎 Fundo EXODUS', href: '/exodus/' },
     { label: 'Agentes Verticais', href: '#produtos' },
     { label: 'LindiLAudo', href: '#produtos' },
     { label: 'Modelos LSTM', href: '#produtos' },
@@ -104,7 +105,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
+                      onClick={(e) => { if (link.href.startsWith('#')) { e.preventDefault(); scrollToSection(link.href); } }}
                       className="text-slate-400 hover:text-white text-sm transition-colors duration-300"
                     >
                       {link.label}
