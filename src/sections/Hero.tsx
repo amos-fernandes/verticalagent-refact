@@ -139,6 +139,26 @@ export function Hero() {
         </div>
       </div>
 
+      {/* EXODUS waitlist banner */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <a
+          href="/exodus/"
+          className="group flex flex-col sm:flex-row items-center gap-4 justify-between rounded-2xl border border-cyan-200 bg-gradient-to-r from-cyan-50 via-white to-blue-50 px-6 py-5 shadow-lg shadow-cyan-500/10 hover:shadow-cyan-500/25 transition-all duration-300"
+        >
+          <div className="flex items-center gap-4 text-center sm:text-left">
+            <span className="text-2xl">💎</span>
+            <div>
+              <div className="font-bold text-slate-900">Fundo EXODUS — transparência radical, operação ao vivo</div>
+              <div className="text-sm text-slate-500">Lista de espera aberta para investidores e parceiros · dados de conta demonstrativa (paper)</div>
+            </div>
+          </div>
+          <span className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 text-white font-bold text-sm shadow-md shadow-cyan-500/30 group-hover:bg-cyan-600 transition-colors">
+            Garantir minha vaga
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </span>
+        </a>
+      </div>
+
       {/* Bottom Gradient */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
 
